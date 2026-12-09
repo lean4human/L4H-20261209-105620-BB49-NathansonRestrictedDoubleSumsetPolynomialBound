@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A two-element set contributes its single unordered pair, while a set with repeated numerical sums still counts that sum only once after image deduplication.",
+      "clause": "restricted-sumset-definition",
+      "conclusion": "The resulting Finset cardinality is exactly the number of distinct restricted double sums requested by the two papers.",
+      "definitions": "Strict order selects one orientation of each pair of distinct elements. Commutativity preserves its sum under reordering, and the finite image merges equal values.",
+      "dependencies": "The encoding uses Finset.product, Finset.filter, Finset.image, and addition on naturals, all supplied by the pinned Mathlib imports.",
+      "hypotheses": "Finite-set membership is imposed on both coordinates, and strict order implies the two coordinates are distinct without adding an unintended diagonal.",
+      "nonvacuity": "The set {0,1} yields the singleton restricted sumset {1}. For {0,1,2,3}, the distinct pairs (0,3) and (1,2) yield the same value, which is counted once.",
+      "quantifiers": "The source sums over subsets of distinct elements, and the Lean product ranges over all pairs before one strict-order orientation is retained.",
+      "scope_and_credit": "The definition is the formal counterpart of Nathanson's h-fold restricted sumset definition specialized to h=2, with the paper's original proposer credited.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint t=2k−3 and the endpoint t=choose(k,2) are both admitted, including the singleton interval at k=2.",
+      "clause": "theorem-six-range",
+      "conclusion": "Every t satisfying the two endpoint inequalities is sent to an existence obligation for a k-element witness.",
+      "definitions": "The upper endpoint (k squared minus k)/2 is the binomial coefficient choose(k,2), and the lower endpoint is 2k minus 3.",
+      "dependencies": "The binomial notation is represented by k.choose 2. For k ≥ 2, the natural subtraction in 2*k-3 agrees with the nonnegative integer expression.",
+      "hypotheses": "Both inequalities are required in the frozen implication, and the target uses the same inclusive range for t after translating the finite integer witness to naturals.",
+      "nonvacuity": "The source theorem explicitly gives a witness at every allowed cardinality, so the interval hypotheses are not merely formal restrictions on an empty family.",
+      "quantifiers": "Theorem 6 quantifies every integer k at least two and identifies the complete consecutive interval of restricted cardinalities.",
+      "scope_and_credit": "The range is attributed to Nathanson's Theorem 6 and is retained as source background even though the quartic construction is supplied by TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The earlier question's omitted explicit k quantifier is resolved by the immediately preceding Theorem 6 statement, and the later paper makes k≥2 explicit.",
+      "clause": "earlier-problem-seven",
+      "conclusion": "The existential statement preserves the affirmative direction. A proof supplies one pair of constants and then a witness for each allowed k,t.",
+      "definitions": "The interval [0,c k^n], set cardinality k, and restricted double-sumset cardinality t are represented directly in the target's witness conjunction.",
+      "dependencies": "The source range theorem and the later restatement jointly fix the intended scope, while the Lean proposition supplies a checkable natural-number formulation.",
+      "hypotheses": "The early paper uses positive exponents by convention. The witness at k=2 requires c>0, and raising a usable nonpositive exponent to one enlarges each witness interval.",
+      "nonvacuity": "The pinned theorem constructs actual finite sets in the interval rather than relying on an empty or vacuous range of target sizes.",
+      "quantifiers": "Problem 7 asks for one pair n,c that works uniformly for every admissible restricted target size, with k inherited from the preceding Theorem 6 range.",
+      "scope_and_credit": "Nathanson receives credit for posing Problem 7 and establishing the attainable range. The formal quartic answer is credited to the fixed TrureTuring declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The explicit condition k≥2 and the inclusive lower and upper bounds preserve the later paper's full endpoint scope.",
+      "clause": "later-restatement",
+      "conclusion": "The target's final existential witness has the required size, coordinate containment, and restricted cardinality equality.",
+      "definitions": "Its restricted clause uses the same hatted two-fold sumset and the same closed coordinate interval, with the vertical bars interpreted as cardinality.",
+      "dependencies": "The later paper's definition and Theorem 1 range are used to disambiguate the bars omitted by text extraction and to confirm the shared target.",
+      "hypotheses": "The coefficient and exponent are shared by all instances, and no dependence on k or t is introduced in the witness constants.",
+      "nonvacuity": "At k=2, t=1 is required, and the witness {0,1} shows why an admissible interval must accommodate two distinct elements.",
+      "quantifiers": "The later Problem 1 explicitly quantifies all k≥2 and all t in the restricted range, exactly matching the order of universal quantifiers in the frozen target.",
+      "scope_and_credit": "The later wording is a restatement of the earlier restricted question, so it is recorded as a same-target coordinate rather than as a second problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=2 the sole admissible cardinality is one. For c=32,n=4 the set {0,1} lies in the prescribed closed interval and realizes it.",
+      "clause": "uniform-polynomial-conclusion",
+      "conclusion": "Selecting result.2 after refining the existential constants proves the complete frozen proposition in Solution.lean.",
+      "definitions": "The upstream restrictedDoubleSums definition is textually the same strict-product-image construction, and the fixed target is definitionally compatible with it.",
+      "dependencies": "The witness clause uses Mathlib Finset.card and Finset.Icc and the local restricted sumset definition. The proof candidate takes the second conjunct of the fixed upstream declaration.",
+      "hypotheses": "The variable A ranges over finite natural sets because every integer in [0,c k^n] is nonnegative. The interval includes both endpoints.",
+      "nonvacuity": "The source file gives an explicit restrictedWitness construction and proves its card, interval, and exact sum cardinality properties.",
+      "quantifiers": "For every allowed pair k,t, the proposition requires one finite set A that satisfies all three witness clauses simultaneously.",
+      "scope_and_credit": "The declaration is prior formal work resolving the open question. Solution.lean records the complete upstream SHA on its first line and uses only the restricted conjunct.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "637590f9935e678209c682c85a3906ea4e04ded23d555cb32935e341aa1f37f0",
+  "repository": "lean4human/L4H-20261209-105620-BB49-NathansonRestrictedDoubleSumsetPolynomialBound",
+  "reviewer_operation": "site-review-SPq0bj1XuOwYB7yHw_EGR3Bp499abobeyPdiXAUUKsA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I inspected the typeset restricted equality in arXiv:2411.02365v5, Problem 7, p. 11, and arXiv:2603.15556v4, Problem 1 final question, p. 4. Both PDFs display cardinality bars. The earlier Theorem 6 and later Theorem 1 give the same closed integer range for k ≥ 2. The frozen target preserves two global constants, admits both endpoints, and chooses one k-element witness for each k,t in the range with exact cardinalities and closed interval containment. The interval starts at zero, so natural finsets represent every integer witness. Positivity of c follows from the case k=2. Any usable exponent n ≤ 0 can be raised to 1 and preserves every witness. The early singleton case, if included, has witness {0} and restricted cardinality zero. Nathanson posed the question, and the pinned TrureTuring result supplies its affirmative quartic bound.",
+  "source_digest": "4aabea619d11788fdbb3f7da548951d96816b422389016af6d727cbeb48b8131",
+  "target_id": "proposition"
+}

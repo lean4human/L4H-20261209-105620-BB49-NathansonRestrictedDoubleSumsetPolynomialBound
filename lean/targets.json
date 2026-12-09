@@ -24,6 +24,30 @@
           "value": "肯定的答案意味着，每个可取的受限双和集基数都能由一个最大元素至多随原集合大小按多项式增长的集合实现。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower endpoint 2k minus 3 and the upper endpoint choose(k,2) are included. For k at least two, natural-number subtraction agrees with the integer lower endpoint, and k equals two is covered.",
+        "correspondence": {
+          "conclusion": "The proposition asserts existence of positive c and n followed by the complete universal k,t quantifiers and a witness satisfying cardinality, interval containment, and exact restricted-sum cardinality.",
+          "correspondence": "Ordering the distinct summands preserves their sum by commutativity. The nonnegative interval identifies integer witnesses with natural finsets and preserves both cardinalities. For k ≥ 2 the natural lower bound agrees with integer subtraction. The fixed constants precede the universal parameters, and each witness follows both parameters.",
+          "definitions": "The source's distinct-element sums are represented by the product of a finite set with itself, filtered by the strict order p.1 < p.2, followed by the image under addition. This counts distinct values after collisions are removed.",
+          "hypotheses": "The same coefficient and exponent are used for all k and t. The target ranges over k at least two, uses both inclusive endpoints of the Theorem 6 interval, and requires a finite nonnegative integer witness inside the closed coordinate interval.",
+          "reviewer": "site-review-SPq0bj1XuOwYB7yHw_EGR3Bp499abobeyPdiXAUUKsA",
+          "scope": "The two paper formulations share the restricted double-sumset target. The ordinary polynomial bound, witness algorithm, general h-fold bounds and optimal restricted bound have their own source coordinates.",
+          "source_statement": "The early paper places Problem 7 in Section 4 on printed page 11 after Theorem 6, and the later paper repeats the restricted clause as the final question of Problem 1 in Section 4 on printed page 4."
+        },
+        "dependencies": "The frozen target imports Finset products, natural binomial coefficients, and natural closed intervals. The proof candidate imports the target and the pinned upstream module at the stated revision.",
+        "domains": "The papers use finite subsets of the integers. Since the required interval starts at zero, the frozen Lean statement represents witnesses as Finset ℕ and uses Finset.Icc for the same closed interval.",
+        "evidence": {
+          "audit_sha256": "55bffccc28c415eb8fff2673745d34ac8d206cc7687df3da8abc12f211529873",
+          "owner_pull_request": 1,
+          "proposal_sha256": "637590f9935e678209c682c85a3906ea4e04ded23d555cb32935e341aa1f37f0"
+        },
+        "nonvacuity": "The pinned constructor supplies c equal to 32 and n equal to 4, and its restricted endpoint theorem supplies a witness for every admitted k,t pair. The strict pair filter includes exactly one orientation of each distinct pair.",
+        "preparer": "site-publication-9482fe001166cec0c483dc75a7d2099249688efb",
+        "reviewer": "site-review-SPq0bj1XuOwYB7yHw_EGR3Bp499abobeyPdiXAUUKsA",
+        "source_sha256": "4aabea619d11788fdbb3f7da548951d96816b422389016af6d727cbeb48b8131",
+        "target_digest": "b18e099b143c72b4621265c0e3ab38a77f840c9caf88dbef471a67616a706949"
+      },
       "source": {
         "authors": [
           "Melvyn B. Nathanson"
@@ -34,7 +58,7 @@
         "revision": "9482fe001166cec0c483dc75a7d2099249688efb",
         "sha256": "4aabea619d11788fdbb3f7da548951d96816b422389016af6d727cbeb48b8131"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b18e099b143c72b4621265c0e3ab38a77f840c9caf88dbef471a67616a706949"
     }
   }

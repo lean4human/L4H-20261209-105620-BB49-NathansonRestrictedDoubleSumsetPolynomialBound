@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a finite set $A\\subseteq\\mathbb Z$, its restricted double sumset is\n$$\n\\widehat{2A}=\\{a+b \\mid a,b\\in A,\\ a<b\\}.\n$$",
+      "id": "restricted-sumset-definition",
+      "lean_fragment": "def nathansonRestrictedDoubleSums (A : Finset ℕ) : Finset ℕ :=\n  ((A.product A).filter (fun p => p.1 < p.2)).image (fun p => p.1 + p.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every integer $k\\ge 2$ and every integer $t$ with\n$$\n2k-3\\le t\\le \\binom{k}{2},\n$$",
+      "id": "theorem-six-range",
+      "lean_fragment": "∀ k t : ℕ, 2 ≤ k → 2 * k - 3 ≤ t → t ≤ k.choose 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do there exist positive integers $c$ and $n$",
+      "id": "earlier-problem-seven",
+      "lean_fragment": "∃ c n : ℕ, 0 < c ∧ 0 < n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The same coefficient $c$ and exponent $n$ must work for all $k$ and $t$.",
+      "id": "later-restatement",
+      "lean_fragment": "∃ c n : ℕ, 0 < c ∧ 0 < n ∧\n    ∀ k t : ℕ, 2 ≤ k → 2 * k - 3 ≤ t → t ≤ k.choose 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is a set $A\\subseteq [0,ck^n]\\cap\\mathbb Z$ for which $|A|=k$ and $\\lvert\\widehat{2A}\\rvert=t$?",
+      "id": "uniform-polynomial-conclusion",
+      "lean_fragment": "∃ A : Finset ℕ, A.card = k ∧ A ⊆ Finset.Icc 0 (c * k ^ n) ∧\n        (nathansonRestrictedDoubleSums A).card = t",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9482fe001166cec0c483dc75a7d2099249688efb",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target fixes the restricted pair-sum definition and asks for one positive coefficient and exponent that work uniformly for every k and every cardinality in the Theorem 6 interval.",
+      "credit": "Melvyn B. Nathanson posed the coordinate-bound problem and proved the admissible cardinality range. The pinned TrureTuring declaration gives a quartic bound with coefficient 32.",
+      "motivation": "Nathanson asks whether every admissible restricted double-sumset cardinality can be realized with coordinates bounded by one polynomial in the set size.",
+      "statement": "For a finite set $A\\subseteq\\mathbb Z$, its restricted double sumset is\n$$\n\\widehat{2A}=\\{a+b \\mid a,b\\in A,\\ a<b\\}.\n$$\n\nDo there exist positive integers $c$ and $n$ such that, for every integer $k\\ge 2$ and every integer $t$ with\n$$\n2k-3\\le t\\le \\binom{k}{2},\n$$\nthere is a set $A\\subseteq [0,ck^n]\\cap\\mathbb Z$ for which $|A|=k$ and $\\lvert\\widehat{2A}\\rvert=t$?",
+      "title": "Nathanson’s Problem 7 on polynomial coordinate bounds for restricted double sumsets"
+    },
+    "zh": {
+      "contribution": "冻结目标固定受限异元素对的和集定义，并要求一个正系数和正指数同时适用于每个 k 及定理 6 区间内的每个基数。",
+      "credit": "Melvyn B. Nathanson 提出坐标界问题并给出可取基数范围。固定的 TrureTuring 声明以 32k⁴ 为坐标上界，给出肯定答案。",
+      "motivation": "Nathanson 询问每个可取的受限双和集基数是否都能由一个关于集合大小的统一多项式坐标界实现。",
+      "statement": "对有限整数集合 $A$，定义其受限双和集为\n$$\n\\widehat{2A}=\\{a+b \\mid a,b\\in A,\\ a<b\\}.\n$$\n\n是否存在正整数 $c,n$，使得对每个整数 $k\\ge 2$ 及每个满足\n$$\n2k-3\\le t\\le \\binom{k}{2}\n$$\n的整数 $t$，都存在集合 $A\\subseteq [0,ck^n]\\cap\\mathbb Z$，满足 $|A|=k$ 且 $\\lvert\\widehat{2A}\\rvert=t$？",
+      "title": "Nathanson 第 7 题：受限双和集的多项式坐标界"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-105620-BB49-NathansonRestrictedDoubleSumsetPolynomialBound",
+  "review_scope": {
+    "boundary_cases": "The lower endpoint 2k minus 3 and the upper endpoint choose(k,2) are included. For k at least two, natural-number subtraction agrees with the integer lower endpoint, and k equals two is covered.",
+    "correspondence": {
+      "conclusion": "The proposition asserts existence of positive c and n followed by the complete universal k,t quantifiers and a witness satisfying cardinality, interval containment, and exact restricted-sum cardinality.",
+      "correspondence": "Ordering the distinct summands preserves their sum by commutativity. The nonnegative interval identifies integer witnesses with natural finsets and preserves both cardinalities. For k ≥ 2 the natural lower bound agrees with integer subtraction. The fixed constants precede the universal parameters, and each witness follows both parameters.",
+      "definitions": "The source's distinct-element sums are represented by the product of a finite set with itself, filtered by the strict order p.1 < p.2, followed by the image under addition. This counts distinct values after collisions are removed.",
+      "hypotheses": "The same coefficient and exponent are used for all k and t. The target ranges over k at least two, uses both inclusive endpoints of the Theorem 6 interval, and requires a finite nonnegative integer witness inside the closed coordinate interval.",
+      "reviewer": "site-review-SPq0bj1XuOwYB7yHw_EGR3Bp499abobeyPdiXAUUKsA",
+      "scope": "The two paper formulations share the restricted double-sumset target. The ordinary polynomial bound, witness algorithm, general h-fold bounds and optimal restricted bound have their own source coordinates.",
+      "source_statement": "The early paper places Problem 7 in Section 4 on printed page 11 after Theorem 6, and the later paper repeats the restricted clause as the final question of Problem 1 in Section 4 on printed page 4."
+    },
+    "dependencies": "The frozen target imports Finset products, natural binomial coefficients, and natural closed intervals. The proof candidate imports the target and the pinned upstream module at the stated revision.",
+    "domains": "The papers use finite subsets of the integers. Since the required interval starts at zero, the frozen Lean statement represents witnesses as Finset ℕ and uses Finset.Icc for the same closed interval.",
+    "nonvacuity": "The pinned constructor supplies c equal to 32 and n equal to 4, and its restricted endpoint theorem supplies a witness for every admitted k,t pair. The strict pair filter includes exactly one orientation of each distinct pair.",
+    "preparer": "site-publication-9482fe001166cec0c483dc75a7d2099249688efb",
+    "reviewer": "site-review-SPq0bj1XuOwYB7yHw_EGR3Bp499abobeyPdiXAUUKsA",
+    "source_sha256": "4aabea619d11788fdbb3f7da548951d96816b422389016af6d727cbeb48b8131",
+    "target_digest": "b18e099b143c72b4621265c0e3ab38a77f840c9caf88dbef471a67616a706949"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Melvyn B. Nathanson"
+    ],
+    "locator": "arXiv:2411.02365v5, §4, Problem 7, p. 11. Restated in the final question of arXiv:2603.15556v4, §4, Problem 1, p. 4.",
+    "path": "README.md",
+    "prior_credit": "Melvyn B. Nathanson posed the coordinate-bound question and established the range of attainable restricted double-sumset sizes. The second conjunct of the pinned TrureTuring theorem proves an affirmative answer with c = 32 and n = 4.",
+    "revision": "9482fe001166cec0c483dc75a7d2099249688efb",
+    "sha256": "4aabea619d11788fdbb3f7da548951d96816b422389016af6d727cbeb48b8131"
+  },
+  "source_digest": "4aabea619d11788fdbb3f7da548951d96816b422389016af6d727cbeb48b8131",
+  "sources": {
+    "README.md": {
+      "sha256": "4aabea619d11788fdbb3f7da548951d96816b422389016af6d727cbeb48b8131"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.Prod\nimport Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.Order.Interval.Finset.Nat\n\n/-- The distinct sums of two different elements of `A`. -/\ndef nathansonRestrictedDoubleSums (A : Finset ℕ) : Finset ℕ :=\n  ((A.product A).filter (fun p => p.1 < p.2)).image (fun p => p.1 + p.2)\n\n/-- Nathanson's uniform polynomial coordinate bound for restricted double sumsets. -/\ndef wishpool_target_prop : Prop :=\n  ∃ c n : ℕ, 0 < c ∧ 0 < n ∧\n    ∀ k t : ℕ, 2 ≤ k → 2 * k - 3 ≤ t → t ≤ k.choose 2 →\n      ∃ A : Finset ℕ, A.card = k ∧ A ⊆ Finset.Icc 0 (c * k ^ n) ∧\n        (nathansonRestrictedDoubleSums A).card = t\n",
+    "state": "preparing",
+    "target_digest": "b18e099b143c72b4621265c0e3ab38a77f840c9caf88dbef471a67616a706949"
+  },
+  "target_id": "proposition"
+}
