@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-105620-BB49-NathansonRestrictedDoubleSumsetPolynomialBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite set $A\\subseteq\\mathbb Z$, its restricted double sumset is\n$$\n\\widehat{2A}=\\{a+b \\mid a,b\\in A,\\ a<b\\}.\n$$\n\nDo there exist positive integers $c$ and $n$ such that, for every integer $k\\ge 2$ and every integer $t$ with\n$$\n2k-3\\le t\\le \\binom{k}{2},\n$$\nthere is a set $A\\subseteq [0,ck^n]\\cap\\mathbb Z$ for which $|A|=k$ and $\\lvert\\widehat{2A}\\rvert=t$?",
+          "title": "Nathanson’s Problem 7 on polynomial coordinate bounds for restricted double sumsets",
+          "value": "A positive answer realizes every admissible restricted double-sumset cardinality with a largest element that grows at most polynomially in the size of the original set."
+        },
+        "zh": {
+          "statement": "对有限整数集合 $A$，定义其受限双和集为\n$$\n\\widehat{2A}=\\{a+b \\mid a,b\\in A,\\ a<b\\}.\n$$\n\n是否存在正整数 $c,n$，使得对每个整数 $k\\ge 2$ 及每个满足\n$$\n2k-3\\le t\\le \\binom{k}{2}\n$$\n的整数 $t$，都存在集合 $A\\subseteq [0,ck^n]\\cap\\mathbb Z$，满足 $|A|=k$ 且 $\\lvert\\widehat{2A}\\rvert=t$？",
+          "title": "Nathanson 第 7 题：受限双和集的多项式坐标界",
+          "value": "肯定的答案意味着，每个可取的受限双和集基数都能由一个最大元素至多随原集合大小按多项式增长的集合实现。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Melvyn B. Nathanson"
+        ],
+        "locator": "arXiv:2411.02365v5, §4, Problem 7, p. 11. Restated in the final question of arXiv:2603.15556v4, §4, Problem 1, p. 4.",
+        "path": "README.md",
+        "prior_credit": "Melvyn B. Nathanson posed the coordinate-bound question and established the range of attainable restricted double-sumset sizes. The second conjunct of the pinned TrureTuring theorem proves an affirmative answer with c = 32 and n = 4.",
+        "revision": "9482fe001166cec0c483dc75a7d2099249688efb",
+        "sha256": "4aabea619d11788fdbb3f7da548951d96816b422389016af6d727cbeb48b8131"
+      },
+      "state": "preparing",
+      "target_digest": "b18e099b143c72b4621265c0e3ab38a77f840c9caf88dbef471a67616a706949"
+    }
+  }
 }
